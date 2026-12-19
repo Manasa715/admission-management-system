@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:560px;margin:auto;">
+  <h3>{{ title }}</h3>
+  <form method="post">
+    <label>Full name</label>
+    <input type="text" name="name" value="{{ student.get('name', '') }}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ student.get('email', '') }}" required>
+
+    <label>Phone (10 digits)</label>
+    <input type="text" name="phone" pattern="\d{10}" value="{{ student.get('phone', '') }}" required>
+
+    <label>Course</label>
+    <select name="course" required>
+      <option value="">Select a course</option>
+      {% for c in courses %}
+        <option value="{{ c }}" {% if c == student.get('course') %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Previous percentage</label>
+    <input type="number" step="0.01" min="0" max="100" name="percentage" value="{{ student.get('percentage', '') }}" required>
+
+    <button class="btn" type="submit">Save</button>
+    <a class="btn grey" href="{{ url_for('index') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}
